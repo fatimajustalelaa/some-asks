@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>نشوف معرفتك </title>
+<meta name="description" content="from nabo3a ">
+
+<meta property="og:title" content="from nabo3a ">
+<meta property="og:description" content="جاوب ">
+<meta property="og:type" content="website">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Cairo,sans-serif;
+}
+
+body{
+
+background-image:url("background.png");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:40px;
+
+}
+
+.container{
+
+width:100%;
+max-width:700px;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+}
+
+/*-------------------------*/
+
+h1{
+
+color:#C9829B;
+
+font-size:40px;
+
+margin-bottom:20px;
+
+text-shadow:0 2px 8px rgba(100,60,70,.35);
+
+}
+
+/*-------------------------*/
+
+.progress-box{
+
+width:100%;
+height:15px;
+
+background:rgba(120,75,90,.18);
+
+border:1px solid rgba(160,100,120,.25);
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin-bottom:15px;
+
+}
+
+#progress{
+
+width:0%;
+
+height:100%;
+
+background:#C97896;
+
+box-shadow:0 0 8px rgba(201,120,150,.45);
+
+transition:.5s;
+
+}
+
+
+
+#message{
+
+margin:0;
+
+}
+
+/*-------------------------*/
+
+#counter{
+
+color:#6E5660;
+
+font-size:18px;
+
+margin-bottom:25px;
+
+}
+
+/*-------------------------*/
+#characterArea{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:10px;
+
+margin-bottom:30px;
+
+flex-direction:row;
+direction:ltr;
+
+
+width:100%;
+flex-wrap:nowrap;
+}
+
+
+
+/*-------------------------*/
+
+#speech{
+
+position:relative;
+
+
+background:rgba(255,250,246,.94);
+
+color:#5E4A52;
+
+padding:18px 22px;
+
+border-radius:25px;
+
+max-width:220px;
+
+font-size:16px;
+
+line-height:1.7;
+
+border:2px solid #D9A0B3;
+
+box-shadow:0 5px 20px rgba(130,80,95,.18);
+
+}
+
+/*ذيل الفقاعة*/
+
+#speech::after{
+
+content:"";
+
+position:absolute;
+
+right:-18px;
+
+top:40px;
+
+border-width:12px;
+
+border-style:solid;
+
+border-color:transparent transparent transparent #D9A0B3;
+
+}
+
+#speech::before{
+
+content:"";
+
+position:absolute;
+
+right:-15px;
+
+top:41px;
+
+border-width:10px;
+
+border-style:solid;
+
+border-color:transparent transparent transparent rgba(255,250,246,.94);
+
+
+z-index:2;
+
+}
+
+/*-------------------------*/
+
+#character{
+
+width:150px;
+flex-shrink:0;
+animation:float 2.5s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+/*-------------------------*/
+
+.quiz-card{
+
+width:70%;
+
+background:rgba(255,250,246,.94);
+
+border:2px solid #D9A0B3;
+
+border-radius:28px;
+
+padding:15px;
+
+box-shadow:0 8px 30px rgba(120,75,90,.20);
+
+backdrop-filter:blur(8px);
+
+}
+
+/*-------------------------*/
+
+#question{
+
+color:#5E4A52;
+
+text-align:center;
+
+font-size:20px;
+
+margin-bottom:25px;
+
+line-height:1.5;
+
+word-break:break-word;
+
+overflow-wrap:break-word;
+
+}
+
+/*-------------------------*/
+
+.answers{
+
+display:flex;
+
+flex-direction:column;
+
+gap:18px;
+
+}
+
+/*-------------------------*/
+
+.answers button{
+
+background:rgba(217,154,175,.12);
+
+color:#654F58;
+
+border:2px solid #D9A0B3;
+
+border-radius:18px;
+
+padding:10px;
+
+font-size:17px;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+.answers button:hover{
+
+transform:scale(1.03);
+
+background:#E7B5C5;
+
+color:#513E46;
+
+}
+
+.answers button:disabled{
+
+opacity:.5;
+cursor:not-allowed;
+transform:none;
+
+}
+/*-------------------------*/
+
+#message{
+
+
+font-size:22px;
+
+color:#B86F89;
+
+text-align:center;
+
+font-weight:bold;
+
+min-height:35px;
+
+}
+#messageBox{
+
+background:rgba(255,250,246,.95);
+
+color:#5E4A52;
+
+padding:15px 20px;
+
+border-radius:25px;
+
+border:2px solid #D9A0B3;
+
+font-size:22px;
+
+box-shadow:0 5px 20px rgba(120,75,90,.18);
+
+text-align:center;
+
+position:relative;
+
+direction:rtl;
+
+
+}
+
+
+#messageBox::before{
+
+content:"";
+
+position:absolute;
+
+left:-18px;
+
+top:35px;
+
+border-width:10px;
+
+border-style:solid;
+
+border-color:transparent #D9A0B3 transparent transparent;
+
+}
+
+
+#message{
+
+margin:0;
+
+color:#5E4A52;
+
+}
+/*-------------------------*/
+
+@media(max-width:700px){
+
+#characterArea{
+
+flex-direction:row;
+
+}
+
+#speech::after{
+
+display:none;
+
+}
+
+#speech::before{
+
+display:none;
+
+}
+
+#character{
+
+width:150px;
+
+}
+
+.quiz-card{
+
+padding:22px;
+
+}
+
+#question{
+
+font-size:22px;
+
+}
+
+.answers button{
+
+font-size:18px;
+
+}
+
+}
+
+</style> 
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>خنشوف معرفتك </h1>
+
+
+<div class="progress-box">
+
+<div id="progress"></div>
+
+</div>
+
+
+<p id="counter">
+السؤال 1 / 10
+</p>
+
+
+
+<div id="characterArea">
+
+<img id="character" src="n1.png">
+
+<div id="messageBox">
+<p id="message">جاوب يلا</p>
+</div>
+
+</div>
+
+
+<div class="quiz-card">
+
+
+<h2 id="question">
+السؤال هنا
+</h2>
+
+
+
+<div class="answers">
+
+<button onclick="checkAnswer(0)" id="btn0">
+الخيار الأول
+</button>
+
+
+<button onclick="checkAnswer(1)" id="btn1">
+الخيار الثاني
+</button>
+
+
+<button onclick="checkAnswer(2)" id="btn2">
+الخيار الثالث
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+<audio id="correctSound" src="correct.mp3"></audio>
+<audio id="wrongSound" src="wrong.mp3"></audio>
+
+
+<script>
+
+
+let questions = [
+
+{
+question:"سؤال ",
+answers:["خيار 1","خيار 2 ","خيار3  "],
+correct:0
+},
+
+
+{
+question:"سؤال ",
+answers:["خيار 1","خيار 2","خيار 3"],
+correct:1
+},
+
+
+{
+question:"سؤال ",
+answers:["خيار 1","خيار 2","خيار 3"],
+correct:2
+},
+
+
+{
+question:"سؤال ",
+answers:["خيار 1","خيار2","خيار 3"],
+correct:0
+},
+
+
+{
+question:"سؤال ",
+answers:["خيار 1","خيار 2","خيار 3"],
+correct:0
+},
+
+
+{
+question:" سؤال ",
+answers:["خيار 1","خيار 2","خيار 3"],
+correct:2
+},
+
+
+{
+question:"سؤال  ",
+answers:["خياار 1","خيار 2","خيار3"],
+correct:1
+},
+
+
+{
+question:" سؤال",
+answers:["خيار1","خيار 2","خيار 3 "],
+correct:1
+},
+
+
+{
+question:"سؤال",
+answers:["خيار 1","خيار2","خيار 3"],
+correct:2
+},
+
+
+{
+question:"سؤال ",
+answers:["خيار 1","خيار 2","خيار 3"],
+correct:0
+}
+
+
+];
+
+
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let answered = false;
+
+let character = document.getElementById("character");
+
+let question = document.getElementById("question");
+
+let buttons = [
+
+document.getElementById("btn0"),
+
+document.getElementById("btn1"),
+
+document.getElementById("btn2")
+
+];
+
+let correctSound = document.getElementById("correctSound");
+let wrongSound = document.getElementById("wrongSound");
+
+
+
+function loadQuestion(){
+
+
+let q = questions[currentQuestion];
+
+
+question.innerHTML = q.question;
+
+
+buttons[0].innerHTML = q.answers[0];
+buttons[1].innerHTML = q.answers[1];
+buttons[2].innerHTML = q.answers[2];
+
+
+
+document.getElementById("counter").innerHTML =
+"السؤال " + (currentQuestion + 1) + " / 10";
+
+
+
+document.getElementById("progress").style.width =
+((currentQuestion + 1) / 10 * 100) + "%";
+
+
+document.getElementById("message").innerHTML =
+"خنشوف معرفتك ";
+
+}
+
+
+function checkAnswer(answer){
+
+if(answered) return;
+
+answered = true;
+
+buttons.forEach(btn=>{
+    btn.disabled = true;
+});
+
+
+let q = questions[currentQuestion];
+
+
+if(answer == q.correct){
+
+score++;
+
+correctSound.currentTime = 0;
+correctSound.play();
+
+character.src="n.png";
+
+document.getElementById("message").innerHTML =
+"صحححح! ✨";
+
+}
+
+else{
+
+wrongSound.currentTime = 0;
+wrongSound.play();
+
+character.src="na.png";
+
+document.getElementById("message").innerHTML =
+"تؤؤ غلط ";
+
+}
+
+
+
+setTimeout(()=>{
+
+currentQuestion++;
+
+
+if(currentQuestion < questions.length){
+
+loadQuestion();
+
+character.src="n1.png";
+
+
+answered = false;
+
+
+buttons.forEach(btn=>{
+    btn.disabled = false;
+});
+
+
+}
+
+else{
+
+showResult();
+
+}
+
+
+},1000);
+
+
+}
+
+
+function showResult(){
+
+
+document.querySelector(".quiz-card").style.display="none";
+
+
+document.getElementById("counter").innerHTML=
+"النتيجة: "+score+"/10";
+
+
+
+if(score==10){
+
+
+character.src="nh.png";
+
+document.getElementById("message").innerHTML=
+"عفيه شتوورر  ";
+
+
+let endSound = new Audio("win.mp3");
+endSound.volume = 0.8;
+endSound.play();
+
+}
+
+
+else if(score>=6){
+
+
+character.src="no.png";
+
+document.getElementById("message").innerHTML=
+"مقبولل";
+
+
+let endSound = new Audio("ok.mp3");
+endSound.volume = 0.8;
+endSound.play();
+
+}
+
+
+else{
+
+
+character.src="mmm.png";
+
+document.getElementById("message").innerHTML=
+"هئممم ولي منا ";
+
+let endSound = new Audio("nah.mp3");
+endSound.volume = 0.8;
+endSound.play();
+
+}
+
+
+
+}
+
+
+
+
+loadQuestion();
+
+
+
+</script>
+
+
+</body>
+
+</html>
